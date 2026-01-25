@@ -1,0 +1,32 @@
+﻿@{
+    ViewData["Title"] = "Open Shared Note";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow fade-in border-info">
+                <div class="card-header text-center">
+                    <h3><i class="bi bi-share-fill"></i> Access Shared Secret</h3>
+                </div>
+                <div class="card-body p-4">
+                    <p class="text-white-50 text-center mb-4">Enter the Note ID (Share Code) provided to you.</p>
+
+                    <form asp-action="Find" method="post">
+                        <div class="mb-4 text-center">
+                            <label class="form-label d-block">Digital Key (Note ID)</label>
+                            <input type="number" name="noteId" class="form-control form-control-lg text-center fw-bold text-primary" placeholder="000" required autofocus />
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-info btn-lg">
+                                Search for Note <i class="bi bi-arrow-right"></i>
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-light">Back to My Vault</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

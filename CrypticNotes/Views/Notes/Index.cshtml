@@ -1,0 +1,59 @@
+﻿@model IEnumerable<SecureNotePlatform.Models.Note>
+
+<div class="container mt-4 fade-in">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="bi bi-folder2-open"></i> My Secure Vault</h2>
+        <div class="d-flex gap-2">
+            <a asp-action="Find" class="btn btn-outline-info"><i class="bi bi-search"></i> Open by ID</a>
+            <a asp-action="Create" class="btn btn-primary shadow">+ New Note</a>
+        </div>
+    </div>
+
+    <div class="row">
+        @foreach (var note in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 border-0 shadow-sm position-relative overflow-hidden">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="badge bg-primary">ID: #@note.Id</span>
+                            <small class="text-white-50">@note.CreatedAt.ToShortDateString()</small>
+                        </div>
+
+                        <p class="font-monospace small bg-dark p-2 rounded text-truncate">@note.EncryptedContent</p>
+
+                        <div class="d-flex flex-wrap gap-2 mt-3">
+                            <a asp-action="ViewNote" asp-route-id="@note.Id" class="btn btn-light btn-sm flex-grow-1">
+                                <i class="bi bi-eye"></i> View
+                            </a>
+
+                            <button onclick="copyShareLink('@note.Id')" class="btn btn-outline-info btn-sm" title="Copy Share Link">
+                                <i class="bi bi-share"></i>
+                            </button>
+
+                            <a asp-action="Edit" asp-route-id="@note.Id" class="btn btn-outline-warning btn-sm"><i class="bi bi-pencil"></i></a>
+
+                            <form asp-action="Delete" asp-route-id="@note.Id" method="post" onsubmit="return confirm('Delete this secret forever?')" style="display:inline;">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-outline-danger btn-sm"><i class="bi bi-trash"></i></button>
+                            </form>
+                        </div>
+                    </div>
+                    @if (note.DeleteAfterRead)
+                    {
+                        <div class="position-absolute top-0 end-0 p-1"><i class="bi bi-fire text-danger" title="Self-destructs after reading"></i></div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+    function copyShareLink(id) {
+        const url = window.location.origin + "/Notes/ViewNote/" + id;
+        navigator.clipboard.writeText(url).then(() => {
+            alert("Share link copied to clipboard!\nID: " + id);
+        });
+    }
+</script>

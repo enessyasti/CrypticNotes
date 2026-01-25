@@ -1,0 +1,39 @@
+﻿<div class="card shadow fade-in">
+    <div class="card-header"><h3>New Secure Note</h3></div>
+    <div class="card-body">
+        <form asp-action="Create" method="post">
+            <div class="mb-3">
+                <label class="form-label">Note Content</label>
+                <textarea name="content" class="form-control" rows="5" required></textarea>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Note Password</label>
+                    <input type="password" id="notePassword" name="notePassword" class="form-control" onkeyup="checkStrength()" required />
+                    <div class="progress mt-2" style="height: 5px;"><div id="pBar" class="progress-bar" style="width: 0%"></div></div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Self-Destruct</label>
+                    <select name="expiryOption" class="form-select">
+                        <option value="never">Never</option>
+                        <option value="1hour">1 Hour</option>
+                        <option value="read">After 1st Read</option>
+                    </select>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Encrypt & Save</button>
+        </form>
+    </div>
+</div>
+<script>
+    function checkStrength() {
+        let val = document.getElementById('notePassword').value;
+        let bar = document.getElementById('pBar');
+        let s = 0;
+        if(val.length > 5) s += 40;
+        if(/[A-Z]/.test(val)) s += 30;
+        if(/[0-9]/.test(val)) s += 30;
+        bar.style.width = s + '%';
+        bar.className = s < 50 ? "progress-bar bg-danger" : s < 100 ? "progress-bar bg-warning" : "progress-bar bg-success";
+    }
+</script>

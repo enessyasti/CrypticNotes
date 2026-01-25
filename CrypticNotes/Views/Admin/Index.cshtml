@@ -1,0 +1,51 @@
+﻿@model SecureNotePlatform.Models.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">System Statistics</h2>
+
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Total Notes</h5>
+                    <p class="card-text display-4">@Model.TotalNotes</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-success mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Successful Access</h5>
+                    <p class="card-text display-4">@Model.SuccessfulAccesses</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-danger mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Failed Attempts</h5>
+                    <p class="card-text display-4">@Model.FailedAccesses</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            Most Popular Notes (Top 5)
+        </div>
+        <ul class="list-group list-group-flush">
+            @foreach (var note in Model.TopViewedNotes)
+            {
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    Note ID: @note.NoteId
+                    <span class="badge bg-secondary rounded-pill">@note.AccessCount views</span>
+                </li>
+            }
+        </ul>
+    </div>
+</div>

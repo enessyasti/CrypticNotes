@@ -1,0 +1,82 @@
+﻿@model SecureNotePlatform.Models.Note
+
+@{
+    ViewData["Title"] = "Edit Secure Note";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow fade-in border-warning">
+                <div class="card-header">
+                    <h3 class="card-title mb-0 text-warning"><i class="bi bi-pencil-square"></i> Edit Encrypted Note</h3>
+                </div>
+                <div class="card-body">
+
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger fade-in">
+                            <i class="bi bi-exclamation-shield"></i> @ViewBag.Error
+                        </div>
+                    }
+
+                    @if (ViewBag.EditMode == true)
+                    {
+                        <form asp-action="Update" method="post">
+                            <input type="hidden" name="id" value="@Model.Id" />
+
+                            <div class="mb-4">
+                                <label class="form-label text-white-50">Note Content</label>
+                                <textarea name="content" class="form-control" rows="10" required autofocus>@ViewBag.DecryptedContent</textarea>
+                                <div class="form-text">Content will be re-encrypted after saving.</div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label text-white-50">Encryption Password</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-transparent text-white border-end-0"><i class="bi bi-key-fill"></i></span>
+                                    <input type="text" name="password" class="form-control border-start-0 ps-0" value="@ViewBag.CurrentPassword" required />
+                                </div>
+                                <div class="form-text">You can change the access password here.</div>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-success btn-lg shadow">
+                                    <i class="bi bi-cloud-arrow-up-fill"></i> Re-Encrypt & Save Changes
+                                </button>
+                                <a asp-action="Index" class="btn btn-outline-light">Discard Changes</a>
+                            </div>
+                        </form>
+                    }
+                    else
+                    {
+                        <div class="text-center mb-4">
+                            <i class="bi bi-lock-fill display-1 text-warning opacity-50"></i>
+                            <p class="mt-3 lead">Verification Required</p>
+                            <p class="text-white-50 small">To edit this note, you must first verify its access password.</p>
+                        </div>
+
+                        <form asp-action="Edit" method="post" class="fade-in">
+                            <input type="hidden" name="id" value="@Model.Id" />
+
+                            <div class="mb-4">
+                                <label class="form-label">Note Password</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-transparent text-white border-end-0"><i class="bi bi-shield-lock"></i></span>
+                                    <input type="password" name="password" class="form-control border-start-0 ps-0" placeholder="••••••" required autofocus />
+                                </div>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-warning btn-lg">
+                                    <i class="bi bi-unlock-fill"></i> Unlock for Editing
+                                </button>
+                                <a asp-action="Index" class="btn btn-outline-light">Cancel</a>
+                            </div>
+                        </form>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
